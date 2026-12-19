@@ -25,10 +25,10 @@ add_library(fd STATIC ${FD_SOURCES})
 target_include_directories(fd PUBLIC ${CMAKE_SOURCE_DIR}/include)
 target_link_libraries(fd PUBLIC core PkgConfig::FFTW3)
 
-file(GLOB_RECURSE SPEC_SOURCES CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/lib/spectral/*.cpp")
-add_library(spectral STATIC ${SPEC_SOURCES})
-target_include_directories(spectral PUBLIC ${CMAKE_SOURCE_DIR}/include)
-target_link_libraries(spectral PUBLIC core PkgConfig::FFTW3)
+#file(GLOB_RECURSE SPEC_SOURCES CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/lib/spectral/*.cpp")
+#add_library(spectral STATIC ${SPEC_SOURCES})
+#target_include_directories(spectral PUBLIC ${CMAKE_SOURCE_DIR}/include)
+#target_link_libraries(spectral PUBLIC core PkgConfig::FFTW3)
 
 file(GLOB EXPERIMENT_SOURCES CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/src/*.cpp")
 
@@ -44,3 +44,15 @@ foreach(src_file ${EXPERIMENT_SOURCES})
 endforeach()
 
 enable_testing()
+
+include(FetchContent)
+FetchContent_Declare(
+  googletest
+  URL https://github.com/google/googletest/archive/03597a01ee50ed33e9dfd640b249b4be3799d395.zip
+)
+
+set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+FetchContent_MakeAvailable(googletest)
+include(GoogleTest)
+
+add_subdirectory(tests)
