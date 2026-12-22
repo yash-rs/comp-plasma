@@ -14,7 +14,9 @@ Prof. E. Sonnendrücker (TUM).
   node offsets
 - **Periodic Poisson solver** that diagonalises the circulant system with FFTW,
   in O(N log N), for general stencils
-- **2D Maxwell solver** (TE mode) with leapfrog time stepping
+- **2D Maxwell solvers** (TE mode) with leapfrog time stepping, on a collocated
+  grid with centred differences and on a staggered Yee grid, including a
+  discrete divergence that is preserved to round-off
 - **Verification against exact solutions**, with unit tests in GoogleTest and a
   CI workflow
 
@@ -27,7 +29,7 @@ Prof. E. Sonnendrücker (TUM).
 | 1D Poisson, periodic | FD diagonalised by FFT | solver done, driver pending |
 | 1D/2D Poisson, periodic | Fourier spectral | planned |
 | 2D Maxwell, TE mode | leapfrog, collocated centred FD | solver done, driver pending |
-| 2D Maxwell, TE mode | Yee scheme (staggered grid) | planned |
+| 2D Maxwell, TE mode | Yee scheme (staggered grid), discrete div E | solver done, driver pending |
 | ODE and geometric integrators | Butcher tableaux, symplectic | planned |
 | Finite elements | Lagrange and B-spline | planned |
 
@@ -50,7 +52,8 @@ oscillator, pendulum, Kepler problem and charged-particle motion.
 ## Roadmap
 
 1. Spectral Poisson solver and electric field
-2. Yee scheme, discrete Gauss law and CFL study
+2. Yee scheme: experimental CFL study and energy comparison with the
+   collocated scheme
 3. 2D Poisson with finite differences
 4. Finite elements in 1D: Lagrange and B-spline bases, a posteriori error
    estimation, then a 2D tensor-product check
@@ -64,7 +67,8 @@ oscillator, pendulum, Kepler problem and charged-particle motion.
 ```
 include/, lib/   headers and sources, grouped by method
   core/          shared utilities (convergence, manufactured solutions)
-  fd/            finite differences: grids, stencils, Poisson, Maxwell
+  fd/            finite differences: grids (collocated and staggered),
+                 stencils, Poisson, Maxwell
   spectral/      Fourier spectral methods (in progress)
 src/             drivers, prefixed by problem number
 tests/           unit tests (GoogleTest)
